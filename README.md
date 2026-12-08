@@ -12,6 +12,33 @@ npx misfire scan
 
 Zero dependencies. One file. Node ≥ 18.
 
+## Try it in 60 seconds
+
+With Node.js 18 or later, run this in Bash (including Git Bash on Windows). It creates two sample skills in a temporary directory and scans only those files.
+
+```bash
+sample="$(mktemp -d)"
+mkdir -p "$sample/release-site" "$sample/publish-site"
+
+cat > "$sample/release-site/SKILL.md" <<'EOF'
+---
+name: release-site
+description: Deploy a website to production and verify the deployment.
+---
+EOF
+
+cat > "$sample/publish-site/SKILL.md" <<'EOF'
+---
+name: publish-site
+description: Deploy a website to production and verify the deployment.
+---
+EOF
+
+npx --yes misfire@0.1.3 scan "$sample"
+```
+
+Look for **publish-site ↔ release-site** under **Collisions**. Both skills have the same description, so misfire reports a similarity of `1` and exits with status `1` to signal a finding.
+
 ## What it catches
 
 **💥 Collisions** — pairs of skills whose descriptions are similar enough that the model can fire the wrong one. Shows the exact shared trigger phrases causing it, and suggests disambiguation fixes ("use for X, do NOT use for Y", `disable-model-invocation: true`).
