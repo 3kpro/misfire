@@ -59,4 +59,4 @@ MIT
 
 ## Beyond linting — governing the agents
 
-misfire tells you which skills *will* mis-fire. Once your agents are running for real, you'll want to know which ones actually *did* — and stop the destructive ones before they happen. That's [**Red Tape**](https://redtape.dev): enforced handoffs, protected-path guardrails, and a full audit trail for your AI agent fleet. misfire keeps your skills clean; Red Tape keeps your agents accountable.
+misfire flags likely skill conflicts before an agent runs. [**Red Tape**](https://redtape.dev/) helps teams govern connected agents during a run. Agents can check protected-path rules before acting, record their activity in an audit trail, and must meet handoff requirements before closing a session.
